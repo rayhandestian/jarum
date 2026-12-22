@@ -1,0 +1,11 @@
+alphaevolve_kakeya2d_positions.json and alphaevolve_kakeya3d_positions.json contain the positions
+published by Google DeepMind in the notebooks
+
+  experiments/kakeya_needle_2d/kakeya_needle_2d.ipynb
+  experiments/kakeya_needle_3d/kakeya_needle_3d.ipynb
+
+of https://github.com/google-deepmind/alphaevolve_repository_of_problems (accompanying
+Georgiev, Gomez-Serrano, Tao, Wagner, "Mathematical exploration and discovery at scale", 2025).
+The numbers were copied without change into JSON (keys: "tri"/"para" -> n -> x_1..x_n for 2D;
+n -> {"X_RAND", "Y_RAND"} for 3D, flattened row-major over (i, j)).
+Licensed under CC-BY-4.0 (non-software materials) / Apache-2.0 (software) by Google DeepMind.

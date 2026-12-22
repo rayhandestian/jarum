@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jarum: Kakeya needle constructions</title>
+<meta name="claude:search" content="Interactive viewer for the Kakeya needle problem: unions of thin triangles, parallelograms or 3D prisms that point in many directions and overlap as much as possible. Pick a shape and n, compare AlphaEvolve's published construction (red) with the one from the jarum repository (blue), and slide or play through the slices of the 3D prisms. Tables list union areas and volumes next to the best earlier values.">
+<style>
+  :root { color-scheme: light; --ink:#1f2430; --muted:#5b6170; --ae:#c0504d; --ours:#2e75b6; --keich:#7f7f7f; --bg:#fbfaf7; --card:#ffffff; --line:#e6e3dc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { max-width: 1060px; margin: 0 auto; padding: 32px 20px 8px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0; line-height: 1.5; max-width: 760px; }
+  main { max-width: 1060px; margin: 0 auto; padding: 8px 20px 48px; }
+  .tabs { display:flex; gap:6px; margin: 18px 0 14px; flex-wrap: wrap; }
+  .tab { border:1px solid var(--line); background:var(--card); padding:10px 14px; min-height:42px; border-radius: 999px; cursor:pointer; font-size:14px; color:var(--ink); }
+  .tab[aria-selected="true"] { background: var(--ink); color:#fff; border-color: var(--ink); }
+  .controls { display:flex; gap:16px; align-items:center; flex-wrap: wrap; margin-bottom: 12px; font-size:14px; color:var(--muted); }
+  .controls label { display:flex; gap:8px; align-items:center; }
+  select, input[type=range] { font-size:14px; }
+  button { font-size:14px; border:1px solid var(--line); background:var(--card); padding:6px 12px; border-radius:8px; cursor:pointer; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .val { font-variant-numeric: tabular-nums; font-weight: 600; }
+  canvas { width: 100%; height: auto; display:block; background: #fff; border-radius: 8px; }
+  .note { color: var(--muted); font-size: 13px; line-height:1.5; margin-top: 14px; }
+  table { border-collapse: collapse; width:100%; font-size:14px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  th, td { text-align:right; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  .scroll { overflow-x:auto; }
+  .good { color: var(--ours); font-weight:600; }
+  a { color: inherit; }
+  @media (max-width: 520px) { th, td { padding: 6px 5px; font-size: 13px; } header { padding-top: 20px; } h1 { font-size: 24px; } }
+  .bad { color: var(--ae); }
+</style>
+</head>
+<body>
+<header>
+  <h1>jarum <span style="font-weight:400;color:var(--muted)">· Kakeya needle constructions</span></h1>
+  <p class="sub">Thin triangles, parallelograms and prisms that point in many directions, placed so that they overlap as much as possible. Red is the construction AlphaEvolve published in 2025. Blue is the one in this repository. The table also gives the best earlier value I found from anyone.</p>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-k="triangles" aria-selected="true">2D triangles</button>
+    <button class="tab" role="tab" data-k="parallelograms" aria-selected="false">2D parallelograms</button>
+    <button class="tab" role="tab" data-k="prisms" aria-selected="false">3D prisms</button>
+  </div>
+  <div class="controls">
+    <label>n <select id="nsel"></select></label>
+    <label id="hwrap" style="display:none">height <input id="h" type="range" min="0" max="1" step="0.005" value="0.5"> <span id="hval">0.50</span></label>
+    <button id="play" style="display:none">Play</button>
+  </div>
+  <div class="grid">
+    <div class="card"><h3><span>AlphaEvolve (2025)</span><span class="val" id="vae"></span></h3><canvas id="cae" width="900" height="700"></canvas></div>
+    <div class="card"><h3><span>this repository</span><span class="val" id="vours"></span></h3><canvas id="cours" width="900" height="700"></canvas></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <strong id="ttitle"></strong>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+  <p class="note" data-k="triangles">Triangle j has corners (x<sub>j</sub>, 0), (x<sub>j</sub> + 1/n, 0) and (x<sub>j</sub> + j/n, 1).</p>
+  <p class="note" data-k="parallelograms" hidden>Parallelogram j has corners (x<sub>j</sub>, 0), (x<sub>j</sub> + 1/n, 0), (x<sub>j</sub> + j/n + 1/n, 1) and (x<sub>j</sub> + j/n, 1). The earlier value for n = 16 is read off a plot in the AlphaEvolve paper, which shows smaller areas for n = 16 and 32 than the positions AlphaEvolve published.</p>
+  <p class="note" data-k="prisms" hidden>There are n² prisms. At height c, prism (i, j) is the square with corner (x<sub>ij</sub> + ci/n, y<sub>ij</sub> + cj/n) and side 1/n. Move the slider or press Play to go through the slices; both panels use the same scale. The blue constructions are products: x<sub>ij</sub> depends only on i and y<sub>ij</sub> only on j, so every slice is a grid of rectangles. The earlier values for n = 32, 64 and 128 come from using an earlier 2D construction for both factors.</p>
+  <p class="note" id="status">Loading the constructions…</p>
+</main>
+<!--DATA-->
+<script>
+{
+const DATA = {};
+let kind = "triangles", n = null, playing = false, raf = null;
+const nsel = document.getElementById("nsel"), h = document.getElementById("h");
+
+function polys2d(x, k) {
+  const m = x.length, out = [];
+  for (let j = 1; j <= m; j++) {
+    const a = j / m, xj = x[j - 1];
+    out.push(k === "triangles" ? [[xj,0],[xj+1/m,0],[xj+a,1]] : [[xj,0],[xj+1/m,0],[xj+a+1/m,1],[xj+a,1]]);
+  }
+  return out;
+}
+function bounds(ps) {
+  let a=1e9,b=1e9,c=-1e9,d=-1e9;
+  for (const p of ps) for (const [x,y] of p) { a=Math.min(a,x); b=Math.min(b,y); c=Math.max(c,x); d=Math.max(d,y); }
+  return [a,b,c,d];
+}
+function drawPolys(cv, ps, color, bb) {
+  const g = cv.getContext("2d"), W = cv.width, H = cv.height;
+  g.clearRect(0,0,W,H);
+  const [a,b,c,d] = bb, pad = 20;
+  const s = Math.min((W-2*pad)/(c-a), (H-2*pad)/(d-b));
+  const ox = (W - s*(c-a))/2, oy = (H - s*(d-b))/2;
+  g.fillStyle = color;
+  g.beginPath();
+  for (const p of ps) { p.forEach(([x,y],i)=>{ const X = ox + s*(x-a), Y = H - (oy + s*(y-b)); i? g.lineTo(X,Y) : g.moveTo(X,Y); }); g.closePath(); }
+  g.fill("nonzero");
+}
+// union length of equal intervals and slice area for squares (exact sweep)
+function unionLen(st, w) { const s = st.slice().sort((p,q)=>p-q); let t = w; for (let i=1;i<s.length;i++) t += Math.min(w, s[i]-s[i-1]); return t; }
+function sliceArea(px, py, w) {
+  const xs = Array.from(new Set(px.concat(px.map(v=>v+w)))).sort((p,q)=>p-q);
+  let tot = 0;
+  for (let i=0;i<xs.length-1;i++) {
+    const m = 0.5*(xs[i]+xs[i+1]), ys = [];
+    for (let k=0;k<px.length;k++) if (px[k] <= m && m <= px[k]+w) ys.push(py[k]);
+    if (ys.length) tot += (xs[i+1]-xs[i]) * unionLen(ys, w);
+  }
+  return tot;
+}
+function squares(X, Y, m, c) {
+  const ps = [], px = [], py = [], w = 1/m;
+  for (let i=0;i<m;i++) for (let j=0;j<m;j++) {
+    const k = i*m + j, x = X[k] + c*i/m, y = Y[k] + c*j/m;
+    px.push(x); py.push(y); ps.push([[x,y],[x+w,y],[x+w,y+w],[x,y+w]]);
+  }
+  return {ps, px, py};
+}
+function fmt(v, d=6) { return v.toFixed(d); }
+
+function setKind(k) {
+  kind = k;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.k === k ? "true" : "false"));
+  const ns = Object.keys(DATA[k].ours).map(Number).sort((p,q)=>p-q).filter(v => DATA[k].ae[String(v)]);
+  nsel.innerHTML = ns.map(v => `<option value="${v}">${v}</option>`).join("");
+  n = ns.includes(32) ? 32 : ns[ns.length-1]; nsel.value = n;
+  const is3 = k === "prisms";
+  document.getElementById("hwrap").style.display = is3 ? "flex" : "none";
+  document.getElementById("play").style.display = is3 ? "inline-block" : "none";
+  table(); render();
+}
+function table() {
+  const D = DATA[kind], t = document.getElementById("tbl");
+  const unit = kind === "prisms" ? "volume" : "area";
+  document.getElementById("ttitle").textContent = `${unit} of the union (smaller is better)`;
+  let rows = `<tr><th>n</th><th>AlphaEvolve 2025</th><th>best earlier</th><th>here</th><th>here vs earlier</th></tr>`;
+  for (const v of Object.keys(D.table).map(Number).sort((p,q)=>p-q)) {
+    const r = D.table[v], e = r.earlier;
+    const ch = e ? 100*(r.ours - e.value)/e.value : null, tie = ch !== null && Math.abs(ch) < (e.approx ? 0.2 : 0.0005);
+    const et = e ? `<a href="${e.url}" title="${e.who}, ${e.date}">${e.approx ? '≈' + e.value.toFixed(4) : fmt(e.value)}</a>` : '–';
+    const ct = ch === null ? 'none found' : tie ? 'same' : (ch > 0 ? '+' : '−') + Math.abs(ch).toFixed(2) + '%';
+    rows += `<tr><td>${v}</td><td>${r.ae ? fmt(r.ae) : '–'}</td><td>${et}</td><td class="${ch !== null && ch > 0 && !tie ? 'bad' : 'good'}">${fmt(r.ours)}</td><td>${ct}</td></tr>`;
+  }
+  t.innerHTML = rows;
+  document.querySelectorAll(".note[data-k]").forEach(p => { p.hidden = p.dataset.k !== kind; });
+}
+function render() {
+  const D = DATA[kind];
+  if (kind !== "prisms") {
+    const pa = polys2d(D.ae[String(n)], kind), po = polys2d(D.ours[String(n)], kind);
+    const b1 = bounds(pa), b2 = bounds(po);
+    drawPolys(document.getElementById("cae"), pa, "rgba(192,80,77,0.9)", b1);
+    drawPolys(document.getElementById("cours"), po, "rgba(46,117,182,0.9)", b2);
+    document.getElementById("vae").textContent = "area " + fmt(D.table[n].ae);
+    document.getElementById("vours").textContent = "area " + fmt(D.table[n].ours);
+  } else {
+    const c = parseFloat(h.value); document.getElementById("hval").textContent = c.toFixed(2);
+    const A = D.ae[String(n)], O = D.ours[String(n)];
+    const X = [], Y = [];
+    for (let i=0;i<n;i++) for (let j=0;j<n;j++) { X.push(O.f[i]); Y.push(O.g[j]); }
+    const sa = squares(A.X, A.Y, n, c), so = squares(X, Y, n, c);
+    // fixed frame for this n: each panel centred on its prisms over all heights, same scale in both
+    const fa = bounds(squares(A.X, A.Y, n, 0).ps.concat(squares(A.X, A.Y, n, 1).ps));
+    const fo = bounds(squares(X, Y, n, 0).ps.concat(squares(X, Y, n, 1).ps));
+    const side = Math.max(fa[2]-fa[0], fa[3]-fa[1], fo[2]-fo[0], fo[3]-fo[1]);
+    const frame = b => { const cx = (b[0]+b[2])/2, cy = (b[1]+b[3])/2; return [cx-side/2, cy-side/2, cx+side/2, cy+side/2]; };
+    drawPolys(document.getElementById("cae"), sa.ps, "rgba(192,80,77,0.9)", frame(fa));
+    drawPolys(document.getElementById("cours"), so.ps, "rgba(46,117,182,0.9)", frame(fo));
+    const w = 1/n;
+    document.getElementById("vae").textContent = `slice ${fmt(sliceArea(sa.px, sa.py, w),4)} · volume ${fmt(D.table[n].ae,4)}`;
+    document.getElementById("vours").textContent = `slice ${fmt(sliceArea(so.px, so.py, w),4)} · volume ${fmt(D.table[n].ours,4)}`;
+  }
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setKind(t.dataset.k)));
+nsel.addEventListener("change", () => { n = parseInt(nsel.value); render(); });
+h.addEventListener("input", render);
+document.getElementById("play").addEventListener("click", (e) => {
+  playing = !playing; e.target.textContent = playing ? "Pause" : "Play";
+  const step = () => { if (!playing) return; let v = parseFloat(h.value) + 0.005; if (v > 1) v = 0; h.value = v; render(); raf = setTimeout(step, 40); };
+  if (playing) step(); else clearTimeout(raf);
+});
+function load(records) {
+  for (const r of records) {
+    const D = DATA[r.kind] || (DATA[r.kind] = {ours: {}, ae: {}, table: {}});
+    D.table[r.n] = {ours: r.ours_value, ae: r.ae_value, earlier: r.earlier};
+    if (r.ae) { D.ae[r.n] = r.ae; D.ours[r.n] = r.ours; }
+  }
+  document.getElementById("status").hidden = true;
+  setKind("triangles");
+}
+const st = document.getElementById("status");
+if (window.JARUM_DATA) load(window.JARUM_DATA);
+else fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(load).catch(e => { st.textContent = "Could not load data.json (" + e.message + ")."; });
+}
+</script>
+</body>
+</html>

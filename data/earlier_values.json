@@ -1,0 +1,179 @@
+{
+ "_note": "Smallest values I found that were public before this repository, searched on 22 and 23 December 2026. \"prisms\" is the smaller of the best published 3D value and an earlier 2D construction used for both factors.",
+ "triangles": {
+  "8": {
+   "value": 0.196858619034623,
+   "who": "AlphaEvolve",
+   "date": "2025-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+   "how": "computed here from the published positions"
+  },
+  "16": {
+   "value": 0.162715712988196,
+   "who": "AlphaEvolve",
+   "date": "2025-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+   "how": "computed here from the published positions"
+  },
+  "32": {
+   "value": 0.138432220426525,
+   "who": "shrestha-droid/kakeya-records",
+   "date": "2026-10-22",
+   "url": "https://github.com/shrestha-droid/kakeya-records",
+   "how": "computed here from the published positions"
+  },
+  "64": {
+   "value": 0.120839475473252,
+   "who": "shrestha-droid/kakeya-records",
+   "date": "2026-10-22",
+   "url": "https://github.com/shrestha-droid/kakeya-records",
+   "how": "computed here from the published positions"
+  },
+  "128": {
+   "value": 0.106734564,
+   "who": "Witness, kgrey and HouseOfVibe on EinsteinArena",
+   "date": "seen 2026-12-22",
+   "url": "https://einsteinarena.com/problems/kakeya-needle-128",
+   "how": "leaderboard value, not recomputed here"
+  }
+ },
+ "parallelograms": {
+  "8": {
+   "value": 0.34375,
+   "who": "AlphaEvolve",
+   "date": "2025-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems",
+   "how": "computed here from the published positions"
+  },
+  "16": {
+   "value": 0.2747,
+   "approx": true,
+   "who": "AlphaEvolve paper, Figure 5",
+   "date": "2025-11",
+   "url": "https://arxiv.org/abs/2511.02864",
+   "how": "read off the plot, about +-0.0005; the smallest value with published positions is 0.275338 (pull request 20)"
+  },
+  "32": {
+   "value": 0.225390916265621,
+   "who": "unclegareth-create, pull request 20",
+   "date": "2026-11-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/20",
+   "how": "computed here from the published positions"
+  },
+  "64": {
+   "value": 0.190473698803693,
+   "who": "unclegareth-create, pull request 20",
+   "date": "2026-11-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/20",
+   "how": "computed here from the published positions"
+  },
+  "128": {
+   "value": 0.164256255061964,
+   "who": "unclegareth-create, pull request 20",
+   "date": "2026-11-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/20",
+   "how": "computed here from the published positions"
+  }
+ },
+ "prisms": {
+  "8": {
+   "value": 0.124794467044228,
+   "who": "jblack874/kakeya-3d",
+   "date": "2026-11-16",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/22",
+   "how": "computed here from the published positions"
+  },
+  "16": {
+   "value": 0.080269564367215,
+   "who": "jblack874/kakeya-3d",
+   "date": "2026-11-16",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/22",
+   "how": "computed here from the published positions"
+  },
+  "32": {
+   "value": 0.054357187709888,
+   "who": "pull request 20's parallelograms used for both factors",
+   "date": "2026-11-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/20",
+   "how": "computed here, not published as a 3D value"
+  },
+  "64": {
+   "value": 0.038801515776039,
+   "who": "pull request 20's parallelograms used for both factors",
+   "date": "2026-11-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/20",
+   "how": "computed here, not published as a 3D value"
+  },
+  "128": {
+   "value": 0.029147127033935,
+   "who": "pull request 20's parallelograms used for both factors",
+   "date": "2026-11-11",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/20",
+   "how": "computed here, not published as a 3D value"
+  }
+ },
+ "alphaevolve_2025": {
+  "triangles": {
+   "8": 0.196858619034623,
+   "16": 0.162715712988196,
+   "32": 0.14164749473052,
+   "64": 0.121735177166418,
+   "128": 0.114810325818617
+  },
+  "parallelograms": {
+   "8": 0.34375,
+   "16": 0.329725725515716,
+   "32": 0.288388784810033,
+   "64": 0.192951900086028,
+   "128": 0.168007568723384
+  },
+  "prisms": {
+   "8": 0.13248909963294864,
+   "16": 0.09804260917007923,
+   "32": 0.09258385398425162,
+   "64": 0.09054741240106523
+  }
+ },
+ "prisms_from_2d_used_twice": {
+  "_note": "Volume of the product construction that uses pull request 20's parallelograms for both factors. Computed here; I have not seen it published as a 3D value.",
+  "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/pull/20",
+  "date": "2026-11-11",
+  "values": {
+   "8": 0.134114583333333,
+   "16": 0.083161514783614,
+   "32": 0.054357187709888,
+   "64": 0.038801515776039,
+   "128": 0.029147127033935
+  }
+ },
+ "prisms_published": {
+  "8": {
+   "value": 0.124794467044228,
+   "who": "jblack874/kakeya-3d",
+   "date": "2026-11-16",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/22",
+   "how": "computed here from the published positions"
+  },
+  "16": {
+   "value": 0.080269564367215,
+   "who": "jblack874/kakeya-3d",
+   "date": "2026-11-16",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/22",
+   "how": "computed here from the published positions"
+  },
+  "32": {
+   "value": 0.056300424965516,
+   "who": "jblack874/kakeya-3d",
+   "date": "2026-11-16",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/22",
+   "how": "computed here from the published positions"
+  },
+  "64": {
+   "value": 0.039279735966407,
+   "who": "jblack874/kakeya-3d",
+   "date": "2026-11-24",
+   "url": "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/22",
+   "how": "computed here from the published positions"
+  }
+ }
+}
