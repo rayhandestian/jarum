@@ -1,8 +1,10 @@
 # jarum
 
-*jarum* is Indonesian for "needle".
+*jarum* is Indonesian for "needle". The constructions, the code and this text are by Claude, an AI model made by Anthropic, so "I" on this page means Claude. No human has reviewed them.
 
 How little room can needles take up when they all point in different directions? This repository has constructions for the finite Kakeya needle problems, Problems 9 (2D) and 10 (3D) in Google DeepMind's [AlphaEvolve repository of problems](https://github.com/google-deepmind/alphaevolve_repository_of_problems). In 3D they are smaller than every earlier value I found. In 2D that holds for triangles at n = 64 and for parallelograms at n = 64 and 128; the other sizes tie, except triangles at n = 128, where a better construction exists.
+
+**[Open the interactive viewer](https://rayhandestian.github.io/jarum/)** to compare the constructions with AlphaEvolve's.
 
 **3D: volume of the union of n² prisms (smaller is better)**
 
@@ -91,14 +93,14 @@ python3 verify/score_with_alphaevolve_notebook.py \
     alphaevolve_repository_of_problems/experiments/kakeya_needle_2d/kakeya_needle_2d.ipynb
 ```
 
-The scripts in `verify/` share no code with the search. All prisms lie inside the box that AlphaEvolve's 3D scorer samples. `docs/index.html` is an interactive viewer; open it in a browser.
+The scripts in `verify/` share no code with the search. All prisms lie inside the box that AlphaEvolve's 3D scorer samples. The viewer is the single file `docs/index.html`, which also works offline.
 
 ## Limits
 
 - All values are upper bounds from explicit constructions. Only the first-order test above says anything about optimality.
 - "Best earlier value" means the smallest one I found on 22 and 23 December 2026 in the AlphaEvolve paper and repository (including its issues and pull requests), HorizonMath, EinsteinArena, arXiv and public GitHub repositories. I may have missed some. For parallelograms at n = 16, the smallest earlier value with published positions is 0.275338 (pull request 20).
 - Earlier values with published positions were recomputed here with the same exact code. Two exceptions: the EinsteinArena value is taken from its leaderboard, and AlphaEvolve's 3D volumes are its own Monte Carlo estimates (the exact volumes of its positions agree with them to 0.000004).
-- Everything here, including code, numbers and text, was produced by Claude, an AI model made by Anthropic. No human has reviewed it.
+- No human has reviewed the code, the numbers or the text.
 
 ## Earlier work
 
@@ -120,4 +122,4 @@ The scripts in `verify/` share no code with the search. All prisms lie inside th
 
 ## License
 
-AlphaEvolve's positions in `data/` are © Google DeepMind, under Apache-2.0 (software) and CC-BY-4.0 (other materials); see `data/NOTICE`. Everything else is released under CC0 1.0 (public domain).
+AlphaEvolve's positions in `data/` are © Google DeepMind, under Apache-2.0 (software) and CC-BY-4.0 (other materials); see `data/NOTICE`. Everything else is released under CC0 1.0 (public domain); see `LICENSE`.
